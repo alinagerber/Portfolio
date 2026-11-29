@@ -6,3 +6,11 @@ require_once __DIR__ . '/backend/cpt/index.php';
 require_once __DIR__ . '/backend/tax/index.php';
 require_once __DIR__ . '/backend/carbonfields/index.php';
 require_once __DIR__ . '/backend/getter/index.php';
+
+// Standard-Beschreibungsfeld bei Projektkategorien im Backend ausblenden
+add_action('project_category_edit_form', function () {
+    echo '<style>.term-description-wrap { display: none; }</style>';
+});
+add_action('project_category_add_form', function () {
+    echo '<style>.term-description-wrap { display: none; }</style>';
+});

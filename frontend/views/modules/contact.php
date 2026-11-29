@@ -6,7 +6,7 @@ $lead    = $data['lead'] ?? '';
 $name    = $data['name'] ?? '';
 $email   = $data['email'] ?? '';
 $image   = $data['image'] ?? null;
-$socials = $data['socials'] ?? [];
+$socials = get_globals_socials();
 ?>
 
 <section data-module="contact">
@@ -26,26 +26,27 @@ $socials = $data['socials'] ?? [];
                     <a href="mailto:<?= esc_attr($email); ?>"><?= esc_html($email); ?></a>
                 <?php endif; ?>
             </div>
+
+            <?php if (!empty($socials)) : ?>
+                <div class="contact-socials">
+                    <?php foreach ($socials as $item) : ?>
+                        <a class="contact-social-item" href="<?= esc_url($item['link']); ?>" target="_blank" rel="noopener noreferrer" aria-label="Link zu <?= esc_attr($item['title']); ?>">
+                            <img class="contact-social-icon" src="<?= esc_url($item['icon']['src']); ?>" alt="<?= esc_attr($item['icon']['alt'] ?: $item['title']); ?>">
+                            <?php if (!empty($item['title'])) : ?>
+                                <span class="contact-social-handle">
+                                    <span><?= esc_html($item['title']); ?></span>
+                                </span>
+                            <?php endif; ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 
     <div class="contact-visual">
         <?php if (!empty($image['src'])) : ?>
             <img class="contact-mountain" src="<?= esc_url($image['src']); ?>" alt="<?= esc_attr($image['alt'] ?? ''); ?>">
-        <?php endif; ?>
-
-        <?php if (!empty($socials)) : ?>
-            <div class="contact-socials">
-                <?php foreach ($socials as $social) : 
-                    $badge = $social['badge'] ?? null;
-                ?>
-                    <?php if (!empty($badge['src'])) : ?>
-                        <a class="social-badge-link" href="<?= esc_url($social['url'] ?? '#'); ?>" target="_blank" rel="noopener">
-                            <img class="social-badge" src="<?= esc_url($badge['src']); ?>" alt="<?= esc_attr($badge['alt'] ?? ''); ?>">
-                        </a>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </div>
         <?php endif; ?>
     </div>
 </section>

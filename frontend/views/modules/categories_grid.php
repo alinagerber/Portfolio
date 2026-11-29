@@ -5,7 +5,7 @@ js_log($data);
 $cards = $data['cards'] ?? [];
 ?>
 
-<section data-module="categories_grid">
+<section id="portfolio" data-module="categories_grid">
     <div class="categories-inner">
         <?php if (!empty($cards)) : ?>
             <div class="categories-grid">

@@ -8,8 +8,8 @@ $socials = get_globals_socials();
         <ul class="nav">
             <?php foreach ($menu as $item) : ?>
                 <li class="nav-item">
-                    <a target="<?= $item['target'] ?>" href="<?= $item['url'] ?>">
-                        <?= $item['title'] ?>
+                    <a target="<?= esc_attr($item['target']); ?>" href="<?= esc_url($item['url']); ?>">
+                        <?= esc_html($item['title']); ?>
                     </a>
                 </li>
             <?php endforeach; ?>
@@ -18,8 +18,13 @@ $socials = get_globals_socials();
 
     <div class="socials">
         <?php foreach ($socials as $item) : ?>
-            <a target="_blank" href="<?= $item['link'] ?>" aria-label="Link zu <?= $item['title'] ?>">
-                <img src="<?= $item['icon']['src'] ?>" alt="<?= $item['icon']['alt'] ?>">
+            <a class="social-item" target="_blank" rel="noopener noreferrer" href="<?= esc_url($item['link']); ?>" aria-label="Link zu <?= esc_attr($item['title']); ?>">
+                <?php if (!empty($item['title'])) : ?>
+                    <span class="social-handle">
+                        <span><?= esc_html($item['title']); ?></span>
+                    </span>
+                <?php endif; ?>
+                <img class="social-icon" src="<?= esc_url($item['icon']['src']); ?>" alt="<?= esc_attr($item['icon']['alt'] ?: $item['title']); ?>">
             </a>
         <?php endforeach; ?>
     </div>

@@ -125,6 +125,44 @@ Container::make('term_meta', 'Kategorie-Einstellungen')
             ->set_help_text('Wähle das einzelne Projekt (oder eine Seite), das beim Klick auf diesen Balken geöffnet wird.'),
     ]);
 
+    // -> Felder für die Projektkategorien (Hintergrundbild, Bildposition, Farbe, Ziel-Projekt & Fotogalerie)
+Container::make('term_meta', 'Kategorie-Einstellungen')
+    ->where('term_taxonomy', '=', 'project_category')
+    ->add_fields([
+        Field::make('image', 'category_image', 'Kategorie Bild'),
+        Field::make('select', 'category_image_position', 'Bildausschnitt (Vertikal)')
+            ->set_options([
+                'center center' => 'Mitte',
+                'center 5%'     => 'Ganz oben',
+                'center 20%'    => 'Oben',
+                'center 35%'    => 'Leicht oben',
+                'center 75%'    => 'Unten',
+            ]),
+        Field::make('select', 'category_color', 'Balken-Farbe')
+            ->set_options([
+                'blue'  => 'Dunkelblau',
+                'brown' => 'Rot',
+                'olive' => 'Olivgrün',
+                'beige' => 'Beige',
+            ]),
+        Field::make('association', 'category_target_project', 'Ziel-Projekt auswählen')
+            ->set_types([
+                [
+                    'type'      => 'post',
+                    'post_type' => 'project',
+                ],
+                [
+                    'type'      => 'post',
+                    'post_type' => 'page',
+                ],
+            ])
+            ->set_max(1)
+            ->set_help_text('Wähle das einzelne Projekt (oder eine Seite), das beim Klick auf diesen Balken geöffnet wird.'),
+        Field::make('media_gallery', 'category_gallery', 'Fotogalerie (für Fotografie-Unterkategorien)')
+            ->set_type(['image'])
+            ->set_help_text('Wenn hier Bilder hinterlegt sind, erscheint das 3D-Karussell mit Vollbild-Ansicht statt der normalen Projektliste.'),
+    ]);
+
 
 // -> Funktion, um die Module und die entsprechenden Templates auf der Seite zu laden
 function render_modules(): void {
